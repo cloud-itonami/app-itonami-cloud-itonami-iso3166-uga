@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernorCheckResult } from './GovernorCheckResult.js';
-import type { CultureCatalogItem } from './CultureCatalogItem.js';
+import type { Iso3166UgaSchemeEntry } from './Iso3166UgaSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SpecBasisCatalogEntry {
+export namespace Iso3166UgaReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'cultureItemId'
     | 'egressPermitted'
-    | 'entryId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'iso3166Code'
-    | 'retrievedAt'
-    | 'sourceUrl'
-    | 'summaryText'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verified';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly citedItem: $SingleLinkAccessor<CultureCatalogItem>;
-    readonly verificationResults: GovernorCheckResult.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166UgaSchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,21 +52,9 @@ export namespace SpecBasisCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'CultureItemId'
-     */
-    readonly cultureItemId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntryId'
-     */
-    readonly entryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,27 +70,39 @@ export namespace SpecBasisCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'Iso3166Code'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly iso3166Code: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievedAt'
+     *   display name: 'ReceiptId'
      */
-    readonly retrievedAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SummaryText'
+     *   display name: 'RootCid'
      */
-    readonly summaryText: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,41 +118,41 @@ export namespace SpecBasisCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'Verified'
+     *   display name: 'VerifiedAt'
      */
-    readonly verified: $PropType['boolean'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SpecBasisCatalogEntry, SpecBasisCatalogEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166UgaReceipt, Iso3166UgaReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SpecBasisCatalogEntry.Props = keyof SpecBasisCatalogEntry.Props,
-  > = $Osdk.Instance<SpecBasisCatalogEntry, OPTIONS, K>;
+    K extends keyof Iso3166UgaReceipt.Props = keyof Iso3166UgaReceipt.Props,
+  > = $Osdk.Instance<Iso3166UgaReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SpecBasisCatalogEntry.Props = keyof SpecBasisCatalogEntry.Props,
+    K extends keyof Iso3166UgaReceipt.Props = keyof Iso3166UgaReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SpecBasisCatalogEntry extends $ObjectTypeDefinition {
+export interface Iso3166UgaReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SpecBasisCatalogEntry';
-  primaryKeyApiName: 'entryId';
+  apiName: 'Iso3166UgaReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SpecBasisCatalogEntry.ObjectSet;
-    props: SpecBasisCatalogEntry.Props;
-    linksType: SpecBasisCatalogEntry.Links;
-    strictProps: SpecBasisCatalogEntry.StrictProps;
-    requiredProps: 'entryId';
-    apiName: 'SpecBasisCatalogEntry';
-    description: 'A single catalog entry representing a verified specification or regulatory requirement, sourced from an officially fetched document.';
-    displayName: 'Spec-Basis Catalog Entry';
+    objectSet: Iso3166UgaReceipt.ObjectSet;
+    props: Iso3166UgaReceipt.Props;
+    linksType: Iso3166UgaReceipt.Links;
+    strictProps: Iso3166UgaReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166UgaReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-UGA.';
+    displayName: 'ISO3166-UGA Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface SpecBasisCatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      citedItem: $ObjectMetadata.Link<CultureCatalogItem, false>;
-      verificationResults: $ObjectMetadata.Link<GovernorCheckResult, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166UgaSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entryId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,21 +187,9 @@ export interface SpecBasisCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CultureItemId'
-       */
-      cultureItemId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntryId'
-       */
-      entryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,27 +205,39 @@ export interface SpecBasisCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Iso3166Code'
+       *   display name: 'OntologyVerificationState'
        */
-      iso3166Code: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievedAt'
+       *   display name: 'ReceiptId'
        */
-      retrievedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SummaryText'
+       *   display name: 'RootCid'
        */
-      summaryText: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,25 +253,25 @@ export interface SpecBasisCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Verified'
+       *   display name: 'VerifiedAt'
        */
-      verified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SpecBasisCatalogEntry';
+    rid: 'ri.Iso3166UgaReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entryId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SpecBasisCatalogEntry = {
+export const Iso3166UgaReceipt = {
   type: 'object',
-  apiName: 'SpecBasisCatalogEntry',
+  apiName: 'Iso3166UgaReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entryId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SpecBasisCatalogEntry',
+    rid: 'ri.Iso3166UgaReceipt',
   },
-} satisfies SpecBasisCatalogEntry & { internalDoNotUseMetadata: { rid: string } } as SpecBasisCatalogEntry;
+} satisfies Iso3166UgaReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166UgaReceipt;
